@@ -3,7 +3,7 @@ pluginManagement {
         google()
         mavenCentral()
         gradlePluginPortal()
-        maven(url = "https://kr328.app")
+        maven(url = "https://" + "maven." + "kr328.app" + "/releases")
     }
 }
 
@@ -12,7 +12,7 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven(url = "https://kr328.app")
+        maven(url = "https://" + "maven." + "kr328.app" + "/releases")
     }
 }
 
