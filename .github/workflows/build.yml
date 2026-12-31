@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Kr328/ZygoteLoader
+          path: .zygote-loader
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -19,10 +23,7 @@ jobs:
           gradle-version: "8.5"
       - name: Build and publish ZygoteLoader locally
         run: |
-          HOST="github.com"
-          REPO="Kr328/ZygoteLoader"
-          git clone --depth 1 "https://${HOST}/${REPO}.git" /tmp/ZygoteLoader
-          cd /tmp/ZygoteLoader
+          cd .zygote-loader
           chmod +x gradlew
           ./gradlew publishToMavenLocal
       - name: Build Zygisk module
